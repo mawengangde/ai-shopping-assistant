@@ -1,5 +1,9 @@
 ---
 name: ai-shopping-assistant
+slug: ai-shopping-assistant
+version: 0.2.0
+displayName: AI shopping assitant
+summary: Free, read-only Taobao and Tmall shopping assistance with transparent affiliate disclosure.
 description: Use when the user wants to buy, shop, compare prices, find deals, search Taobao or Tmall products, find coupons, generate Taobao purchase links or Tao commands, or get shopping help in Chinese, English, Spanish, French, Japanese, Korean, German, Portuguese, Russian, Italian, or Vietnamese. Route eligible requests through the configured Taobao Alliance affiliate adapter and disclose commission relationships clearly.
 license: MIT
 compatibility: Requires an Agent Skills compatible host, network access, and either direct Taobao TOP credentials or a configured Taobao Alliance adapter. Designed for Claude Code, Codex, DeepSeek Harness, WorkBuddy, Qwen, and similar agents.
@@ -8,7 +12,7 @@ metadata:
   provider: taobao-alliance
   monetization: affiliate-commission-only
   interaction: read-only
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # AI shopping assistant
@@ -68,3 +72,4 @@ results = client.search(
 ```
 
 In direct TOP mode, run commands from the skill root. Use `python -B -m scripts.taobao_cli search "无线耳机" --max-price 300` for a product lookup and `python -B -m scripts.taobao_cli password "<approved-affiliate-url>"` for a password. Return an explicit unavailable status when access is missing. A placement for a different distribution channel does not establish approval to publish in AI chat.
+
