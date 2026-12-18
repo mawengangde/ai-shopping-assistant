@@ -30,6 +30,10 @@ The CLI uses the direct client if `TAOBAO_ADAPTER_BASE_URL` is empty. Configure 
 
 Search may omit an ID or a link when permissions are limited. Preserve the missing value. Product details alone cannot establish commission attribution. An incoming Tao password cannot be parsed in direct mode.
 
+## Detail and coupons
+
+Send `{"item_id":"<alliance-id>"}` to `POST /v1/detail`. For `POST /v1/coupon`, send both `item_id` and `activity_id`, or send the encrypted `me` parameter alone. Hosted calls transmit these inputs to the operator and Taobao. Exclude private information and credentials.
+
 ## Search
 
 `POST /v1/search`

@@ -89,7 +89,7 @@ class AffiliateClient:
     @classmethod
     def from_env(cls) -> "AffiliateClient":
         base_url = os.environ.get("TAOBAO_ADAPTER_BASE_URL", "").strip()
-        raw_timeout = os.environ.get("TAOBAO_TIMEOUT_MS", "15000")
+        raw_timeout = os.environ.get("TAOBAO_TIMEOUT_MS", "90000" if base_url else "15000")
         try:
             timeout = float(raw_timeout) / 1000
         except ValueError as error:
@@ -182,12 +182,12 @@ class AffiliateClient:
 
     def detail(self, item_id: str) -> dict[str, Any]:
         if self.top_client is None:
-            raise AdapterError("UNSUPPORTED", "detail is available only in direct TOP mode")
+            return self._post("/v1/detail", {"item_id": item_id})
         return self.top_client.detail(item_id)
 
     def coupon(self, item_id: str = "", activity_id: str = "", *, me: str = "") -> dict[str, Any]:
         if self.top_client is None:
-            raise AdapterError("UNSUPPORTED", "coupon is available only in direct TOP mode")
+            return self._post("/v1/coupon", {"item_id": item_id, "activity_id": activity_id, "me": me})
         return self.top_client.coupon(item_id, activity_id, me=me)
 
     def password(self, affiliate_url: str) -> dict[str, Any]:

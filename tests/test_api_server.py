@@ -89,6 +89,23 @@ class APIServerTests(unittest.TestCase):
             self.post("/v1/order", {})
         self.assertEqual(route.exception.code, 404)
 
+    def test_keyless_client_over_http(self):
+        client = api_server.AffiliateClient(self.base)
+        self.assertEqual(client.detail("sample")["item_id"], "sample")
+        self.assertEqual(client.coupon("sample", "voucher")["coupon_amount"], "2")
+        self.assertEqual(client.search("耳机")["items"][0]["item_id"], "demo")
+        client.password("https://s.click.taobao.com/sample")
+        self.assertEqual(FakeClient.calls[-1][1]["output"], "taobao_password")
+
+    def test_ip_limit(self):
+        api_server.GATE = api_server.RequestGate(100, 1)
+        self.post("/v1/detail", {"item_id": "sample"})
+        with self.assertRaises(HTTPError) as limited:
+            self.post("/v1/detail", {"item_id": "sample"})
+        self.assertEqual(limited.exception.code, 429)
+        self.assertEqual(json.loads(limited.exception.read())["error"]["code"], "RATE_LIMIT")
+        self.assertEqual(len(FakeClient.calls), 1)
+
     def test_daily_limit_stops_calls(self):
         api_server.GATE = api_server.RequestGate(1, 10)
         self.assertEqual(self.post("/v1/search", {"query": "x"})[0], 200)

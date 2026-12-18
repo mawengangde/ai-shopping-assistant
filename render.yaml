@@ -6,7 +6,7 @@ services:
     buildCommand: pip install -r requirements.txt
     startCommand: python api_server.py
     healthCheckPath: /healthz
-    autoDeploy: true
+    autoDeployTrigger: "off"
     envVars:
       - key: PYTHON_VERSION
         value: 3.13.2
@@ -24,5 +24,3 @@ services:
         value: "200"
       - key: PUBLIC_API_PER_IP_HOURLY_LIMIT
         value: "30"
-      - key: TAOBAO_ADAPTER_BASE_URL
-        value: ""

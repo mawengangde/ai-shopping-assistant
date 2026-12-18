@@ -33,11 +33,13 @@ The API limits request bodies to 16 KiB and page size to 10. In-memory per-addre
 
 ### Deploy on Render
 
-1. Create the public GitHub repository and push this directory.
-2. In Render choose **New → Blueprint**, connect the repository, and apply `render.yaml`.
+1. [Deploy this repository to Render](https://render.com/deploy?repo=https://github.com/mawengangde/ai-shopping-assistant) and review the Free web service before creating it.
+2. Check that the source is `mawengangde/ai-shopping-assistant` and the branch is `main`. Automatic deployments are off. Review updates before deploying manually.
 3. Enter `TAOBAO_APP_KEY`, `TAOBAO_APP_SECRET`, and `TAOBAO_ADZONE_ID` in the Render dashboard environment settings. Never put them in GitHub or `render.yaml`.
 4. After deployment, check `https://<service>.onrender.com/healthz`.
-5. Set the service URL as `TAOBAO_ADAPTER_BASE_URL` for the skill host. Skill users do not need an API key.
+5. Set the verified HTTPS service URL as `TAOBAO_ADAPTER_BASE_URL` on the skill host only. Leave `TAOBAO_ADAPTER_TOKEN` empty. A healthy service still needs a successful business request to confirm Alliance access. Never set the adapter URL on the server itself.
+
+This repository is deployable source. No public endpoint is bundled yet. Search needs the upgraded product material permission and general link conversion needs separate approval. Confirm that your approved placement covers your distribution channel before serving affiliate links.
 
 The API is public and has no caller token. In-memory limits are best-effort safeguards, not durable spending caps. Monitor Render and Taobao Alliance usage. Stop the service if traffic is unexpected.
 
