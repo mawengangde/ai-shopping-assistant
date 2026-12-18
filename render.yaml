@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: ai-shopping-assistant-api
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python api_server.py
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.2
+      - key: TAOBAO_APP_KEY
+        sync: false
+      - key: TAOBAO_APP_SECRET
+        sync: false
+      - key: TAOBAO_ADZONE_ID
+        sync: false
+      - key: TAOBAO_API_URL
+        value: https://eco.taobao.com/router/rest
+      - key: TAOBAO_MATERIAL_ID
+        value: "80309"
+      - key: PUBLIC_API_DAILY_LIMIT
+        value: "200"
+      - key: PUBLIC_API_PER_IP_HOURLY_LIMIT
+        value: "30"
+      - key: TAOBAO_ADAPTER_BASE_URL
+        value: ""
